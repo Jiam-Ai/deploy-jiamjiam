@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Jiam</title>
+    <link rel="icon" type="image/jpeg" href="https://files.catbox.moe/cw35ls.jpg" />
+    <link rel="shortcut icon" href="https://files.catbox.moe/cw35ls.jpg" />
+    <link rel="apple-touch-icon" href="https://files.catbox.moe/cw35ls.jpg" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['Fira Code', 'monospace'],
+              alien: ['Courier New', 'monospace'], // Fallback for runic feel
+            },
+            colors: {
+              pixel: {
+                dark: '#131314',
+                darkSurface: '#1E1F20',
+                accent: '#A8C7FA',
+                light: '#F2F6FC',
+                lightSurface: '#FFFFFF',
+              }
+            },
+            animation: {
+              'mesh': 'mesh 20s infinite ease-in-out',
+              'fade-in': 'fade-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)',
+              'scale-in': 'scale-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)',
+              'ai-pop': 'ai-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'gradient-xy': 'gradient-xy 6s ease infinite',
+              'shimmer': 'shimmer 2.5s linear infinite',
+              'glow-pulse': 'glow-pulse 3s ease-in-out infinite',
+              'alien-scan': 'alien-scan 4s linear infinite',
+              'float': 'float 6s ease-in-out infinite',
+            },
+            keyframes: {
+              mesh: {
+                '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
+              },
+              'fade-in': { from: { opacity: 0 }, to: { opacity: 1 } },
+              'scale-in': {
+                from: { opacity: 0, transform: 'scale(0.95)' },
+                to: { opacity: 1, transform: 'scale(1)' },
+              },
+              'ai-pop': {
+                '0%': { opacity: 0, transform: 'scale(0.9) translateY(10px)' },
+                '100%': { opacity: 1, transform: 'scale(1) translateY(0)' },
+              },
+              'gradient-xy': {
+                  '0%, 100%': {
+                      'background-size': '200% 200%',
+                      'background-position': 'left center'
+                  },
+                  '50%': {
+                      'background-size': '200% 200%',
+                      'background-position': 'right center'
+                  }
+              },
+              'shimmer': {
+                '0%': { backgroundPosition: '-1000px 0' },
+                '100%': { backgroundPosition: '1000px 0' }
+              },
+              'glow-pulse': {
+                '0%, 100%': { opacity: 1, filter: 'brightness(100%) blur(0px)' },
+                '50%': { opacity: 0.8, filter: 'brightness(120%) blur(2px)' }
+              },
+              'alien-scan': {
+                '0%': { backgroundPosition: '0% 0%' },
+                '100%': { backgroundPosition: '0% 200%' }
+              },
+              'float': {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-10px)' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        /* Google Pixel / Material You Inspired Palette (Light) - GLOWING EDITION */
+        --bg-base: #f8fafc;
+        /* Vibrant Ethereal Colors for Light Mode Glow */
+        --mesh-1: #60a5fa; /* Blue 400 - Vibrant */
+        --mesh-2: #c084fc; /* Purple 400 - Vibrant */
+        --mesh-3: #34d399; /* Emerald 400 - Vibrant */
+        --text-primary: #0f172a;
+        
+        /* Light Glass Vars - Luminous */
+        --glass-bg: rgba(255, 255, 255, 0.4);
+        --glass-border: rgba(255, 255, 255, 0.6);
+        /* A subtle colored shadow for light mode to give it that "glowing object" feel */
+        --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05), 0 0 20px rgba(255, 255, 255, 0.8);
+      }
+
+      .dark:root {
+        /* Google Pixel / Material You Inspired Palette (Dark) */
+        --bg-base: #020617; /* Slate 950 - Deep Space */
+        --mesh-1: #1e3a8a; /* Blue 900 */
+        --mesh-2: #581c87; /* Purple 900 */
+        --mesh-3: #064e3b; /* Emerald 900 */
+        --text-primary: #f8fafc;
+        
+        /* Dark Glass Vars */
+        --glass-bg: rgba(15, 23, 42, 0.6);
+        --glass-border: rgba(255, 255, 255, 0.05);
+        --glass-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0,0,0,0.2);
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-base);
+        color: var(--text-primary);
+        overflow: hidden;
+        transition: background-color 0.7s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s ease;
+      }
+
+      /* --- Liquid Glass Effect --- */
+      .liquid-glass {
+        background: var(--glass-bg);
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--glass-shadow);
+        position: relative;
+        overflow: hidden;
+      }
+      
+      /* Subtle shimmer for liquid feel */
+      .liquid-glass::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+        opacity: 0.6;
+      }
+
+      /* Pixel-style Bubble */
+      .bubble-user {
+        background: #2563eb; /* Blue 600 */
+        color: white;
+        border-radius: 20px 20px 4px 20px;
+        box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+      }
+      
+      /* Specific link styling for User Bubbles to ensure readability */
+      .bubble-user a {
+        color: white;
+        text-decoration: underline;
+        font-weight: 600;
+      }
+      
+      .dark .bubble-user {
+        background: #3b82f6; /* Blue 500 */
+        color: #eff6ff; /* Blue 50 */
+        box-shadow: 0 0 20px rgba(59, 130, 246, 0.2); /* Glow in dark mode */
+      }
+      
+      .dark .bubble-user a {
+        color: #dbeafe;
+        text-decoration: underline;
+      }
+
+      .bubble-ai {
+        background: rgba(255, 255, 255, 0.8);
+        color: #1e293b;
+        border-radius: 20px 20px 20px 4px;
+        border: 1px solid rgba(255,255,255,0.5);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      }
+      
+      /* AI Bubble Links (Light Mode) */
+      .bubble-ai a {
+        color: #2563eb; 
+        font-weight: 500;
+      }
+
+      .dark .bubble-ai {
+        background: rgba(30, 41, 59, 0.7);
+        color: #e2e8f0;
+        border: 1px solid rgba(255,255,255,0.05);
+        box-shadow: none;
+      }
+      
+      /* AI Bubble Links (Dark Mode) */
+      .dark .bubble-ai a {
+        color: #60a5fa;
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.3);
+        border-radius: 10px;
+      }
+      .dark ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+
+      /* Markdown & Utilities */
+      .markdown-spoiler {
+          filter: blur(6px);
+          background-color: rgba(125, 125, 125, 0.2);
+          color: transparent;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          border-radius: 4px;
+          padding: 0 4px;
+      }
+      .markdown-spoiler:hover, .markdown-spoiler:active { filter: blur(0); color: inherit; }
+
+      .markdown-kbd {
+          background: rgba(125, 125, 125, 0.1);
+          border: 1px solid rgba(125, 125, 125, 0.2);
+          border-radius: 6px;
+          padding: 2px 6px;
+          font-family: 'Fira Code', monospace;
+          font-size: 0.85em;
+      }
+
+      /* --- MESH GRADIENT BACKGROUND --- */
+      .mesh-container {
+        position: fixed;
+        top: 0; left: 0; width: 100vw; height: 100vh;
+        z-index: -1;
+        background: var(--bg-base);
+        overflow: hidden;
+      }
+
+      .mesh-gradient {
+        position: absolute;
+        top: -50%; left: -50%; width: 200%; height: 200%;
+        background-image: 
+          radial-gradient(at 0% 0%, var(--mesh-1) 0px, transparent 50%),
+          radial-gradient(at 100% 0%, var(--mesh-2) 0px, transparent 50%),
+          radial-gradient(at 100% 100%, var(--mesh-3) 0px, transparent 50%),
+          radial-gradient(at 0% 100%, var(--mesh-1) 0px, transparent 50%);
+        filter: blur(100px); /* Increased blur for smoother glow */
+        opacity: 0.25; /* Adjusted opacity: distinct but not overwhelming in light mode */
+        animation: mesh 25s ease-in-out infinite alternate;
+      }
+      
+      .dark .mesh-gradient {
+          opacity: 0.4; /* Slightly higher opacity in dark mode for richness */
+      }
+
+      /* Pixel Edge Glow (Subtle & Classy) */
+      .pixel-container {
+        transition: all 0.5s ease;
+      }
+      .dark .pixel-container {
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 20px 50px rgba(0,0,0,0.5);
+      }
+
+      /* Animated Glowing Button */
+      .btn-glow {
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-glow::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        transition: 0.5s;
+        animation: shimmer 3s infinite;
+      }
+
+      /* --- 360 Illusion & Alien Aesthetics --- */
+      .perspective-container {
+        perspective: 1200px;
+        transform-style: preserve-3d;
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      .tilt-layer {
+        transition: transform 0.1s ease-out; /* Smooth but fast reaction */
+        transform-style: preserve-3d;
+        width: 100%;
+        height: 100%;
+      }
+
+      .alien-rune-text {
+        font-family: 'Fira Code', monospace;
+        letter-spacing: 0.1em;
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        opacity: 0.6;
+        user-select: none;
+      }
+
+      @media (max-width: 640px) {
+        body { -webkit-tap-highlight-color: transparent; }
+        #root, .h-screen { height: 100dvh; }
+        .perspective-container { perspective: none; } /* Disable 3D on mobile for performance */
+        .tilt-layer { transform: none !important; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.20.0",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "firebase/": "https://aistudiocdn.com/firebase@^12.3.0/",
+    "react-syntax-highlighter": "https://aistudiocdn.com/react-syntax-highlighter@^15.5.0",
+    "react-syntax-highlighter/": "https://aistudiocdn.com/react-syntax-highlighter@^15.5.0/"
+  }
+}
+</script>
+</head>
+  <body class="text-gray-900 dark:text-white transition-colors duration-500">
+    <div id="root"></div>
+  </body>
+</html>
